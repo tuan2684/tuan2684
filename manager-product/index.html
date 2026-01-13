@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Sản Phẩm</title>
+    <link rel="stylesheet" href="assets/style.css">
+    
+
+</head>
+
+<body>
+    <div class="container">
+        <!-- FORM -->
+        <div class="form-section">
+            <h2>Thêm Sản Phẩm</h2>
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="productName">Tên Sản Phẩm</label>
+                    <input type="text" id="productName" placeholder="Nhập tên sản phẩm" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productPrice">Giá (VNĐ)</label>
+                    <input type="number" id="productPrice" placeholder="Nhập giá" min="0" step="1000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productDescription">Mô Tả</label>
+                    <textarea id="productDescription" placeholder="Nhập mô tả sản phẩm" required></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Thêm Sản Phẩm</button>
+                    <button type="reset" class="btn-secondary">Huỷ</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- PRODUCTS LIST -->
+        <div class="products-section">
+            <h2>Danh Sách Sản Phẩm</h2>
+            <div class="products-grid" id="productsContainer">
+                <div class="product-card">
+                    <div class="product-card">
+                        <img src="meme-hai-6.jpg" alt="Laptop Dell XPS 13( tên muốn hiển thị hình ảnh)">
+                    </div>
+                    <div class="product-name">Laptop Dell XPS 13</div>
+                    <div class="product-price">25,999,000 VNĐ</div>
+                    <div class="product-description">Laptop siêu nhẹ, hiệu suất cao với chip Intel Core i7, RAM 16GB,
+                        SSD 512GB. Màn hình 4K OLED tuyệt đẹp.</div>
+                    <div class="product-actions">
+                        <button class="btn-edit">thêm vào giỏ hàng</button>
+                        <button class="btn-delete">Xoá</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-name">Smartphone Samsung S24</div>
+                    <div class="product-price">19,990,000 VNĐ</div>
+                    <div class="product-description">Điện thoại flagship với camera 200MP, chip Snapdragon 8 Gen 3, pin
+                        4000mAh, sạc nhanh 65W.</div>
+                    <div class="product-actions">
+                        <button class="btn-edit">thêm vào giỏ hàng</button>
+                        <button class="btn-delete">Xoá</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-name">Tai nghe Sony WH-1000XM5</div>
+                    <div class="product-price">6,490,000 VNĐ</div>
+                    <div class="product-description">Tai nghe chống ồn tốt nhất, âm thanh Hi-Res, pin 30 giờ, kết nối
+                        Bluetooth 5.3.</div>
+                    <div class="product-actions">
+                        <button class="btn-edit">thêm vào giỏ hàng</button>
+                        <button class="btn-delete">Xoá</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-name">iPad Pro 12.9 inch</div>
+                    <div class="product-price">22,490,000 VNĐ</div>
+                    <div class="product-description">Máy tính bảng mạnh mẽ với chip M4, màn hình Liquid Retina XDR,
+                        Apple Pencil Pro.</div>
+                    <div class="product-actions">
+                        <button class="btn-edit">thêm vào giỏ hàng</button>
+                        <button class="btn-delete">Xoá</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+
+</html>

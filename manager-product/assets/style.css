@@ -1,0 +1,328 @@
+/* --- 1. Cài đặt chung & Biến màu --- */
+:root {
+    --primary-color: #4f46e5;       /* Màu tím xanh chủ đạo */
+    --primary-hover: #4338ca;
+    --secondary-color: #64748b;     /* Màu xám cho nút huỷ */
+    --secondary-hover: #475569;
+    --danger-color: #ef4444;        /* Màu đỏ cho nút xoá */
+    --danger-hover: #dc2626;
+    --warning-color: #f59e0b;       /* Màu cam cho nút sửa */
+    --warning-hover: #d97706;
+    --success-color: #10b981;       /* Màu xanh lá cho giá tiền */
+    
+    --bg-body: #f1f5f9;             /* Màu nền trang */
+    --bg-card: #ffffff;             /* Màu nền thẻ/form */
+    --text-main: #1e293b;           /* Màu chữ chính */
+    --text-light: #64748b;          /* Màu chữ phụ */
+    
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    
+    --radius: 12px;
+    --transition: all 0.2s ease-in-out;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+}
+
+/* --- 2. Layout Container --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem; /* Khoảng cách giữa Form và List */
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--text-main);
+    border-left: 5px solid var(--primary-color);
+    padding-left: 1rem;
+}
+
+/* --- 3. Form Section --- */
+.form-section {
+    background-color: var(--bg-card);
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    max-width: 600px; /* Giới hạn chiều rộng form */
+    width: 100%;
+    margin: 0 auto; /* Căn giữa form */
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: var(--transition);
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* --- 4. Buttons (Form Actions) --- */
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+button {
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    flex: 2;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: #e2e8f0;
+    color: var(--text-main);
+    flex: 1;
+}
+
+.btn-secondary:hover {
+    background-color: #cbd5e1;
+}
+
+/* --- 5. Products Grid (Responsive) --- */
+.products-grid {
+    display: grid;
+    /* Tự động chia cột: tối thiểu 280px, tối đa 1fr */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+    gap: 1.5rem;
+}
+
+/* --- 6. Product Card --- */
+.product-card {
+    background-color: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid transparent;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    border-color: #e2e8f0;
+}
+
+.product-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.product-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--success-color);
+    margin-bottom: 0.75rem;
+}
+
+.product-description {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    flex-grow: 1; /* Đẩy action buttons xuống đáy */
+    display: -webkit-box;
+   /* -webkit-line-clamp: 3; /* Giới hạn 3 dòng mô tả */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* --- 7. Product Actions --- */
+.product-actions {
+    display: flex;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.btn-edit, .btn-delete {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    flex: 1;
+}
+
+.btn-edit {
+    background-color: #fffbeb;
+    color: var(--warning-hover);
+    border: 1px solid #fcd34d;
+}
+
+.btn-edit:hover {
+    background-color: var(--warning-color);
+    color: white;
+    border-color: var(--warning-color);
+}
+
+.btn-delete {
+    background-color: #fef2f2;
+    color: var(--danger-hover);
+    border: 1px solid #fca5a5;
+}
+
+.btn-delete:hover {
+    background-color: var(--danger-color);
+    color: white;
+    border-color: var(--danger-color);
+}
+
+/* --- 8. Responsive Mobile --- */
+@media (max-width: 600px) {
+    body {
+        padding: 1rem;
+    }
+    
+    .container {
+        gap: 2rem;
+    }
+    
+    .form-section {
+        padding: 1.5rem;
+    }
+    
+    .products-grid {
+        grid-template-columns: 1fr; /* 1 cột trên mobile */
+    }
+}/* --- Custom Upload Box --- */
+.upload-container {
+    position: relative;
+    width: 100%;
+}
+
+/* Cái hộp nét đứt để bấm vào upload */
+.upload-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    border: 2px dashed #cbd5e1; /* Viền nét đứt */
+    border-radius: 8px;
+    background-color: #f8fafc;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--text-sub);
+}
+
+.upload-label:hover {
+    border-color: var(--primary);
+    background-color: #eef2ff;
+    color: var(--primary);
+}
+
+.upload-label i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Khu vực hiển thị ảnh sau khi chọn */
+.image-preview {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-top: 10px;
+    animation: fadeIn 0.3s ease;
+}
+
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Đảm bảo ảnh đẹp, không méo */
+}
+
+/* Nút xoá ảnh nhỏ ở góc */
+.btn-remove-img {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+}
+
+.btn-remove-img:hover {
+    background: red;
+}
+
+/* Hiệu ứng hiện ảnh mượt mà */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
